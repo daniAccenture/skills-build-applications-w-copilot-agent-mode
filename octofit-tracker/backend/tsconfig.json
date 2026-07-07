@@ -4,6 +4,7 @@
     "module": "Node16",
     "moduleResolution": "node16",
     "outDir": "dist",
+    "types": ["node"],
     "ignoreDeprecations": "6.0",
     "rootDir": "src",
     "strict": true,
