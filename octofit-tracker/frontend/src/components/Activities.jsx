@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react';
 function Activities() {
   const [activities, setActivities] = useState([]);
   const [error, setError] = useState('');
-  const codespaceName = import.meta.env.VITE_CODESPACE_NAME?.trim();
-  const apiBaseUrl = codespaceName ? `https://${codespaceName}-8000.app.github.dev` : 'http://localhost:8000';
   const activitiesEndpoint = '/api/activities/';
-  const activitiesUrl = `${apiBaseUrl}${activitiesEndpoint}`;
+  const activitiesUrl = import.meta.env.VITE_CODESPACE_NAME?.trim()
+    ? `https://${import.meta.env.VITE_CODESPACE_NAME.trim()}-8000.app.github.dev${activitiesEndpoint}`
+    : `http://localhost:8000${activitiesEndpoint}`;
 
   const normalizeCollection = (payload) => {
     if (Array.isArray(payload)) {

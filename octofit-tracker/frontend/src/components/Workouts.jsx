@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react';
 function Workouts() {
   const [workouts, setWorkouts] = useState([]);
   const [error, setError] = useState('');
-  const codespaceName = import.meta.env.VITE_CODESPACE_NAME?.trim();
-  const apiBaseUrl = codespaceName ? `https://${codespaceName}-8000.app.github.dev` : 'http://localhost:8000';
   const workoutsEndpoint = '/api/workouts/';
-  const workoutsUrl = `${apiBaseUrl}${workoutsEndpoint}`;
+  const workoutsUrl = import.meta.env.VITE_CODESPACE_NAME?.trim()
+    ? `https://${import.meta.env.VITE_CODESPACE_NAME.trim()}-8000.app.github.dev${workoutsEndpoint}`
+    : `http://localhost:8000${workoutsEndpoint}`;
 
   const normalizeCollection = (payload) => {
     if (Array.isArray(payload)) {

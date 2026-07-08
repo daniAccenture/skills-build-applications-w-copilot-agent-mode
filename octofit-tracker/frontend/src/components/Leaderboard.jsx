@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react';
 function Leaderboard() {
   const [entries, setEntries] = useState([]);
   const [error, setError] = useState('');
-  const codespaceName = import.meta.env.VITE_CODESPACE_NAME?.trim();
-  const apiBaseUrl = codespaceName ? `https://${codespaceName}-8000.app.github.dev` : 'http://localhost:8000';
   const leaderboardEndpoint = '/api/leaderboard/';
-  const leaderboardUrl = `${apiBaseUrl}${leaderboardEndpoint}`;
+  const leaderboardUrl = import.meta.env.VITE_CODESPACE_NAME?.trim()
+    ? `https://${import.meta.env.VITE_CODESPACE_NAME.trim()}-8000.app.github.dev${leaderboardEndpoint}`
+    : `http://localhost:8000${leaderboardEndpoint}`;
 
   const normalizeCollection = (payload) => {
     if (Array.isArray(payload)) {

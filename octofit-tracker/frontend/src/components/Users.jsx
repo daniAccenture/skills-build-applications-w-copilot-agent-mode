@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react';
 function Users() {
   const [users, setUsers] = useState([]);
   const [error, setError] = useState('');
-  const codespaceName = import.meta.env.VITE_CODESPACE_NAME?.trim();
-  const apiBaseUrl = codespaceName ? `https://${codespaceName}-8000.app.github.dev` : 'http://localhost:8000';
   const usersEndpoint = '/api/users/';
-  const usersUrl = `${apiBaseUrl}${usersEndpoint}`;
+  const usersUrl = import.meta.env.VITE_CODESPACE_NAME?.trim()
+    ? `https://${import.meta.env.VITE_CODESPACE_NAME.trim()}-8000.app.github.dev${usersEndpoint}`
+    : `http://localhost:8000${usersEndpoint}`;
 
   const normalizeCollection = (payload) => {
     if (Array.isArray(payload)) {

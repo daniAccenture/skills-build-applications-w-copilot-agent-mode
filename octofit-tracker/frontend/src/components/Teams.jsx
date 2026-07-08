@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react';
 function Teams() {
   const [teams, setTeams] = useState([]);
   const [error, setError] = useState('');
-  const codespaceName = import.meta.env.VITE_CODESPACE_NAME?.trim();
-  const apiBaseUrl = codespaceName ? `https://${codespaceName}-8000.app.github.dev` : 'http://localhost:8000';
   const teamsEndpoint = '/api/teams/';
-  const teamsUrl = `${apiBaseUrl}${teamsEndpoint}`;
+  const teamsUrl = import.meta.env.VITE_CODESPACE_NAME?.trim()
+    ? `https://${import.meta.env.VITE_CODESPACE_NAME.trim()}-8000.app.github.dev${teamsEndpoint}`
+    : `http://localhost:8000${teamsEndpoint}`;
 
   const normalizeCollection = (payload) => {
     if (Array.isArray(payload)) {
